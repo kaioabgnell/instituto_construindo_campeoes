@@ -49,7 +49,7 @@
 
     {{-- Os 4 pilares --}}
     <section class="py-4 md:py-8" data-revelar>
-        <div class="max-w-wrap mx-auto px-5 md:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="max-w-wrap mx-auto px-5 md:px-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
             @foreach($pilares as $pilar)
                 <x-cartao-pilar :pilar="$pilar" />
             @endforeach
