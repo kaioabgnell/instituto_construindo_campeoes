@@ -288,3 +288,33 @@ select {
 @media (prefers-reduced-motion: reduce) {
   #video-hero { animation: none !important; }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   Letreiro — texto contornado em loop, para fundos de faixa
+   Só transform (translateX), sem JS. Duplicamos o conteúdo e
+   animamos 0% → -50%: como as duas metades são idênticas, o loop
+   fecha sem salto. Fill bem sutil como base (funciona em qualquer
+   navegador) + contorno para quem suporta -webkit-text-stroke.
+   ══════════════════════════════════════════════════════════════ */
+@keyframes letreiro-deslizar {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.letreiro-trilha {
+  animation: letreiro-deslizar var(--letreiro-duracao, 36s) linear infinite;
+  will-change: transform;
+}
+.letreiro-texto {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 125%;
+  font-size: clamp(2.75rem, 8vw, 6.5rem);
+  line-height: 1;
+  white-space: nowrap;
+  color: rgb(254 188 3 / .07);
+  -webkit-text-stroke: 1.5px rgb(254 188 3 / .18);
+  padding-inline: 1.25rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .letreiro-trilha { animation: none; }
+}

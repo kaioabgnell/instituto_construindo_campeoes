@@ -4,9 +4,10 @@
     <x-hero-video :banner="$banners->first()" />
 
     {{-- Chamada de doação --}}
-    <section class="bg-azul-faixa relative">
-        <div class="absolute top-0 inset-x-0"><div class="faixa faixa--ouro"></div></div>
-        <div class="max-w-wrap mx-auto px-5 md:px-8 py-10 flex flex-col md:flex-row md:items-center gap-6 justify-between">
+    <section class="bg-azul-faixa relative overflow-hidden">
+        <div class="absolute top-0 inset-x-0 z-10"><div class="faixa faixa--ouro"></div></div>
+        <x-letreiro texto="SUA DOAÇÃO TRANSFORMA VIDAS" :repeticoes="5" :duracao="38" />
+        <div class="relative z-10 max-w-wrap mx-auto px-5 md:px-8 py-10 flex flex-col md:flex-row md:items-center gap-6 justify-between">
             <div class="space-y-2">
                 <p class="eyebrow text-ouro">Apoie</p>
                 <p class="text-white text-lg md:text-xl font-body max-w-xl">{{ \Illuminate\Support\Str::of($doeIntro?->corpo ?? '')->stripTags() }}</p>

@@ -8,7 +8,6 @@
     <div class="absolute inset-0" style="background: linear-gradient(to top, rgb(2 26 56 / .82) 0%, rgb(2 26 56 / .25) 55%, rgb(2 26 56 / .1) 100%)"></div>
 
     <div class="absolute inset-x-0 bottom-0 p-6 space-y-2">
-        <x-icone :nome="$pilar['icone']" classe="w-7 h-7 text-ouro" />
         <x-grau :n="$pilar['grau']" :pilar="$pilar['rotulo']" />
         <h3 class="text-white">{{ $pilar['rotulo'] }}</h3>
         <p class="text-white/80 text-sm leading-relaxed max-h-0 opacity-0 group-hover:max-h-24 group-hover:opacity-100 transition-[opacity] duration-300 overflow-hidden">
