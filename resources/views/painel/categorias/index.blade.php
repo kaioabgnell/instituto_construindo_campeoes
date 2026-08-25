@@ -28,7 +28,7 @@
                             <td class="px-4 py-3">
                                 <div class="flex items-center justify-end gap-1">
                                     <a href="{{ route('painel.categorias.edit', $categoria) }}" aria-label="Editar {{ $categoria->nome }}" class="w-9 h-9 inline-flex items-center justify-center rounded text-fumaca hover:text-verde-fundo hover:bg-verde-campo/10"><x-icone nome="pen-to-square" classe="w-4 h-4" /></a>
-                                    <x-painel.botao-excluir :url="route('painel.categorias.destroy', $categoria)" :titulo="'Excluir categoria?'" :descricao="\"A categoria '{$categoria->nome}' será removida.\"" />
+                                    <x-painel.botao-excluir :url="route('painel.categorias.destroy', $categoria)" :titulo="'Excluir categoria?'" :descricao="'A categoria \'' . $categoria->nome . '\' será removida.'"  :alvo="'categoria ' . $categoria->nome" />
                                 </div>
                             </td>
                         </tr>

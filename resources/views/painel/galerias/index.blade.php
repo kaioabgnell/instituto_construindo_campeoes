@@ -34,7 +34,7 @@
                             <td class="px-4 py-3">
                                 <div class="flex items-center justify-end gap-1">
                                     <a href="{{ route('painel.galerias.edit', $galeria) }}" aria-label="Editar {{ $galeria->titulo }}" class="w-9 h-9 inline-flex items-center justify-center rounded text-fumaca hover:text-verde-fundo hover:bg-verde-campo/10"><x-icone nome="pen-to-square" classe="w-4 h-4" /></a>
-                                    <x-painel.botao-excluir :url="route('painel.galerias.destroy', $galeria)" titulo="Excluir galeria?" :descricao="\"A galeria '{$galeria->titulo}' e suas fotos serão removidas. Esta ação não pode ser desfeita.\"" />
+                                    <x-painel.botao-excluir :url="route('painel.galerias.destroy', $galeria)" titulo="Excluir galeria?" :descricao="'A galeria \'' . $galeria->titulo . '\' e suas fotos serão removidas. Esta ação não pode ser desfeita.'"  :alvo="'galeria ' . $galeria->titulo" />
                                 </div>
                             </td>
                         </tr>

@@ -46,7 +46,7 @@
                             <td class="px-4 py-3">
                                 <div class="flex items-center justify-end gap-1">
                                     <a href="{{ route('painel.contatos.show', $contato) }}" aria-label="Ver mensagem de {{ $contato->nome }}" class="w-9 h-9 inline-flex items-center justify-center rounded text-fumaca hover:text-verde-fundo hover:bg-verde-campo/10"><x-icone nome="eye" classe="w-4 h-4" /></a>
-                                    <x-painel.botao-excluir :url="route('painel.contatos.destroy', $contato)" titulo="Excluir mensagem?" :descricao="\"A mensagem de '{$contato->nome}' será removida. Esta ação não pode ser desfeita.\"" />
+                                    <x-painel.botao-excluir :url="route('painel.contatos.destroy', $contato)" titulo="Excluir mensagem?" :descricao="'A mensagem de \'' . $contato->nome . '\' será removida. Esta ação não pode ser desfeita.'"  :alvo="'mensagem de ' . $contato->nome" />
                                 </div>
                             </td>
                         </tr>

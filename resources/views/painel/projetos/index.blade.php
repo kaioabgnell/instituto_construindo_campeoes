@@ -48,7 +48,7 @@
                             <td class="px-4 py-3">
                                 <div class="flex items-center justify-end gap-1">
                                     <a href="{{ route('painel.projetos.edit', $projeto) }}" aria-label="Editar {{ $projeto->titulo }}" class="w-9 h-9 inline-flex items-center justify-center rounded text-fumaca hover:text-verde-fundo hover:bg-verde-campo/10"><x-icone nome="pen-to-square" classe="w-4 h-4" /></a>
-                                    <x-painel.botao-excluir :url="route('painel.projetos.destroy', $projeto)" titulo="Excluir projeto?" :descricao="\"O projeto '{$projeto->titulo}' será movido para a lixeira.\"" />
+                                    <x-painel.botao-excluir :url="route('painel.projetos.destroy', $projeto)" titulo="Excluir projeto?" :descricao="'O projeto \'' . $projeto->titulo . '\' será movido para a lixeira.'"  :alvo="'projeto ' . $projeto->titulo" />
                                 </div>
                             </td>
                         </tr>

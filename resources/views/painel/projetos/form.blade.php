@@ -29,7 +29,7 @@
 
         <div class="lg:col-span-4 space-y-6">
             <div class="bg-white border border-linha rounded p-6 space-y-4">
-                <x-painel.campo nome="pilar" rotulo="Pilar" tipo="select" obrigatorio :valor="$projeto->pilar" :opcoes="collect(config('instituto.pilares'))->mapWithKeys(fn($p) => [$p => config(\"instituto.pilares_rotulo.{$p}\")])" />
+                <x-painel.campo nome="pilar" rotulo="Pilar" tipo="select" obrigatorio :valor="$projeto->pilar" :opcoes="collect(config('instituto.pilares'))->mapWithKeys(fn($p) => [$p => config('instituto.pilares_rotulo.' . $p)])" />
                 <x-painel.campo nome="status" rotulo="Status" tipo="select" obrigatorio :valor="$projeto->status ?? 'ativo'" :opcoes="['ativo' => 'Ativo', 'concluido' => 'Concluído']" />
                 <x-painel.campo nome="destaque" tipo="checkbox" rotulo="Destaque" ajuda="Aparece na home" :valor="$projeto->destaque" />
                 <x-painel.campo nome="ordem" rotulo="Ordem" tipo="number" :valor="$projeto->ordem ?? 0" />
