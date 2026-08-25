@@ -55,6 +55,10 @@ class EventoController extends Controller
             ['nome' => 'Eventos'],
         ]));
 
+        if ($tipo || $de || $ate || $quando !== 'proximos') {
+            seo()->noindex();
+        }
+
         return view('site.eventos.index', [
             'eventos' => $eventos,
             'tipos' => TipoEvento::ativo()->ordenado()->get(),

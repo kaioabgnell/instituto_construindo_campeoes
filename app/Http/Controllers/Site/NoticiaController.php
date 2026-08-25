@@ -29,10 +29,9 @@ class NoticiaController extends Controller
 
         $temFiltro = $busca || $categoriaSlug;
 
+        seo()->titulo('Notícias');
         if ($temFiltro) {
-            seo()->titulo('Notícias', comSufixo: true);
-        } else {
-            seo()->titulo('Notícias');
+            seo()->noindex();
         }
 
         seo()->jsonLd(seo()->breadcrumbJsonLd([

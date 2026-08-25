@@ -29,7 +29,7 @@ class ProjetoController extends Controller
         ]));
 
         if ($temFiltro) {
-            seo()->descricao('Filtro de projetos do Instituto Construindo Campeões.');
+            seo()->noindex();
         }
 
         return view('site.projetos.index', [

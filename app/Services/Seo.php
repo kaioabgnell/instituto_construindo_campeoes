@@ -16,6 +16,8 @@ class Seo
 
     protected array $jsonLd = [];
 
+    protected bool $noindex = false;
+
     public function __construct()
     {
         $this->titulo = Configuracao::valor('seo_titulo_padrao', 'Instituto Construindo Campeões');
@@ -80,6 +82,20 @@ class Seo
     public function getTipo(): string
     {
         return $this->tipo;
+    }
+
+    public function noindex(): static
+    {
+        $this->noindex = true;
+
+        return $this;
+    }
+
+    public function getRobots(): string
+    {
+        return $this->noindex
+            ? 'noindex, follow'
+            : 'index, follow, max-image-preview:large, max-snippet:-1';
     }
 
     public function organizacaoJsonLd(): array

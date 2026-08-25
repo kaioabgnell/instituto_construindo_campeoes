@@ -12,7 +12,7 @@
     <title>{{ seo()->getTitulo() }}</title>
     <meta name="description" content="{{ seo()->getDescricao() }}">
     <link rel="canonical" href="{{ url()->current() }}">
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="robots" content="{{ seo()->getRobots() }}">
 
     <meta property="og:type" content="{{ seo()->getTipo() }}">
     <meta property="og:site_name" content="Instituto Construindo Campeões">
