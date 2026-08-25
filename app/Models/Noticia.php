@@ -54,4 +54,9 @@ class Noticia extends Model
     {
         return $this->meta_descricao ?: $this->resumo;
     }
+
+    public function corpoHtml(): string
+    {
+        return \App\Services\RenderizadorDeMarkdown::paraHtml($this->corpo ?? '');
+    }
 }

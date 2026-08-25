@@ -30,7 +30,7 @@
             </aside>
 
             <div class="lg:col-span-8 lg:col-start-3 space-y-10">
-                <div class="prosa mx-auto">{!! $noticia->corpo !!}</div>
+                <div class="prosa mx-auto">{!! $noticia->corpoHtml() !!}</div>
 
                 <div class="flex justify-center"><x-no-faixa /></div>
 

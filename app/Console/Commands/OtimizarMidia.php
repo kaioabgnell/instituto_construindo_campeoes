@@ -38,6 +38,7 @@ class OtimizarMidia extends Command
         $this->processarVideo();
         $this->processarLogos();
         $this->processarFotosPilares();
+        $this->gerarImagemOgPadrao();
 
         $this->info('Mídia otimizada em public/estaticos/.');
 
@@ -118,8 +119,6 @@ class OtimizarMidia extends Command
     {
         $this->info('Gerando variantes das fotos dos pilares…');
 
-        $processador = new \App\Services\ProcessadorDeImagem;
-
         $mapa = [
             'pexels-nguyendesigner-36871480.jpg' => 'esporte',
             'pexels-tobitnazar-3087286.jpg' => 'educacao',
@@ -149,6 +148,28 @@ class OtimizarMidia extends Command
 
             $img->scale(width: 40)->toWebp(quality: 40)->save(public_path("estaticos/img/pilares/{$pilar}-blur.webp"));
         }
+    }
+
+    protected function gerarImagemOgPadrao(): void
+    {
+        $logo = "{$this->origem}/logo_quadrada.png";
+
+        if (! File::exists($logo)) {
+            return;
+        }
+
+        $this->info('Gerando imagem OG padrão (1200×630)…');
+
+        $manager = new \Intervention\Image\ImageManager(new \Intervention\Image\Drivers\Gd\Driver);
+
+        $fundo = $manager->create(1200, 630)->fill('#042D5F');
+        $marca = $manager->read($logo)->scale(height: 380);
+
+        $x = (int) ((1200 - $marca->width()) / 2);
+        $y = (int) ((630 - $marca->height()) / 2);
+
+        $fundo->place($marca, 'top-left', $x, $y);
+        $fundo->toJpeg(quality: 85)->save(public_path('estaticos/img/og-padrao.jpg'));
     }
 
     protected function comandoDisponivel(string $comando): bool

@@ -18,7 +18,7 @@
     <div class="max-w-wrap mx-auto px-5 md:px-8 py-14 grid grid-cols-1 lg:grid-cols-12 gap-12">
         <div class="lg:col-span-8 space-y-10">
             <p class="text-lg text-fumaca">{{ $projeto->resumo }}</p>
-            <div class="prosa">{!! $projeto->corpo !!}</div>
+            <div class="prosa">{!! $projeto->corpoHtml() !!}</div>
 
             @if($projeto->imagens->isNotEmpty())
                 <div>
@@ -47,7 +47,7 @@
                     @if($projeto->publico_alvo)<div class="flex justify-between gap-4"><dt class="text-fumaca">Público</dt><dd class="font-util font-semibold text-right">{{ $projeto->publico_alvo }}</dd></div>@endif
                     @if($projeto->beneficiados)<div class="flex justify-between gap-4"><dt class="text-fumaca">Beneficiados</dt><dd class="font-util font-semibold text-right tabular-nums">{{ number_format($projeto->beneficiados, 0, ',', '.') }}</dd></div>@endif
                     @if($projeto->periodo_inicio)
-                        <div class="flex justify-between gap-4"><dt class="text-fumaca">Período</dt><dd class="font-util font-semibold text-right">{{ $projeto->periodo_inicio->format('Y') }}@if($projeto->periodo_fim)–{{ $projeto->periodo_fim->format('Y') }}@else–atual @endif</dd></div>
+                        <div class="flex justify-between gap-4"><dt class="text-fumaca">Período</dt><dd class="font-util font-semibold text-right">{{ $projeto->periodo_inicio->format('Y') }} @if($projeto->periodo_fim) – {{ $projeto->periodo_fim->format('Y') }} @else – atual @endif</dd></div>
                     @endif
                     @if($projeto->parceirosLista())
                         <div><dt class="text-fumaca mb-1">Parceiros</dt><dd class="font-util text-sm">@foreach($projeto->parceirosLista() as $parceiro){{ $parceiro }}<br>@endforeach</dd></div>

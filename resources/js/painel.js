@@ -1,7 +1,28 @@
 import Alpine from 'alpinejs';
 import collapse from '@alpinejs/collapse';
+import focus from '@alpinejs/focus';
 
 Alpine.plugin(collapse);
+Alpine.plugin(focus);
+
+Alpine.store('exclusao', {
+    aberto: false,
+    titulo: '',
+    descricao: '',
+    acaoUrl: '',
+
+    abrir(titulo, descricao, acaoUrl) {
+        this.titulo = titulo;
+        this.descricao = descricao;
+        this.acaoUrl = acaoUrl;
+        this.aberto = true;
+    },
+
+    fechar() {
+        this.aberto = false;
+    },
+});
+
 window.Alpine = Alpine;
 Alpine.start();
 
@@ -26,27 +47,6 @@ async function iniciarEditores() {
 }
 
 iniciarEditores();
-
-// Confirmação de exclusão — modal reutilizável via Alpine store
-document.addEventListener('alpine:init', () => {
-    Alpine.store('exclusao', {
-        aberto: false,
-        titulo: '',
-        descricao: '',
-        acaoUrl: '',
-
-        abrir(titulo, descricao, acaoUrl) {
-            this.titulo = titulo;
-            this.descricao = descricao;
-            this.acaoUrl = acaoUrl;
-            this.aberto = true;
-        },
-
-        fechar() {
-            this.aberto = false;
-        },
-    });
-});
 
 // Toggle de ativo/destaque via fetch com CSRF
 document.addEventListener('click', async (evento) => {
@@ -73,4 +73,61 @@ document.addEventListener('click', async (evento) => {
         botao.classList.toggle('bg-verde-campo', estadoAnterior);
         botao.classList.toggle('bg-linha', !estadoAnterior);
     }
+});
+
+// Reordenar imagens de galeria (setas ↑ ↓)
+document.addEventListener('click', async (evento) => {
+    const botao = evento.target.closest('[data-mover-imagem]');
+    if (!botao || botao.disabled) return;
+
+    const container = botao.closest('.grid');
+    const cartao = botao.closest('.group');
+    const direcao = botao.dataset.moverImagem;
+    const vizinho = direcao === 'cima' ? cartao.previousElementSibling : cartao.nextElementSibling;
+    if (!vizinho) return;
+
+    if (direcao === 'cima') {
+        container.insertBefore(cartao, vizinho);
+    } else {
+        container.insertBefore(vizinho, cartao);
+    }
+
+    const ids = Array.from(container.querySelectorAll('[data-imagem-id]'))
+        .filter((el, indice, arr) => arr.findIndex((e) => e.dataset.imagemId === el.dataset.imagemId) === indice)
+        .map((el) => el.dataset.imagemId);
+
+    await fetch(document.querySelector('form[id^="form-reordenar-"]')?.action, {
+        method: 'POST',
+        headers: {
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+        },
+        body: JSON.stringify({ ids }),
+    });
+});
+
+// Copiar (usado em Configurações/Doe — pré-visualização de PIX)
+document.addEventListener('click', async (evento) => {
+    const botao = evento.target.closest('[data-copiar]');
+    if (!botao) return;
+
+    const texto = botao.dataset.copiar;
+    const rotuloOriginal = botao.innerHTML;
+
+    try {
+        await navigator.clipboard.writeText(texto);
+    } catch {
+        const area = document.createElement('textarea');
+        area.value = texto;
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand('copy');
+        document.body.removeChild(area);
+    }
+
+    botao.dataset.copiadoRotulo && (botao.innerHTML = botao.dataset.copiadoRotulo);
+    setTimeout(() => { botao.innerHTML = rotuloOriginal; }, 2400);
 });

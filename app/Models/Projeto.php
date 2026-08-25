@@ -70,4 +70,9 @@ class Projeto extends Model
     {
         return $this->parceiros ? array_filter(explode("\n", $this->parceiros)) : [];
     }
+
+    public function corpoHtml(): string
+    {
+        return \App\Services\RenderizadorDeMarkdown::paraHtml($this->corpo ?? '');
+    }
 }

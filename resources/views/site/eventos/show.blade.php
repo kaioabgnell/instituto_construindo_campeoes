@@ -29,7 +29,7 @@
             <h1>{{ $evento->titulo }}</h1>
             <p class="text-lg text-fumaca">{{ $evento->resumo }}</p>
             @if($evento->corpo)
-                <div class="prosa">{!! $evento->corpo !!}</div>
+                <div class="prosa">{!! $evento->corpoHtml() !!}</div>
             @endif
 
             @if($evento->imagens->isNotEmpty())

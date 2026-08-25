@@ -81,4 +81,9 @@ class Evento extends Model
 
         return $fmt($this->data_inicio).' a '.$fmt($this->data_fim);
     }
+
+    public function corpoHtml(): string
+    {
+        return \App\Services\RenderizadorDeMarkdown::paraHtml($this->corpo ?? '');
+    }
 }
