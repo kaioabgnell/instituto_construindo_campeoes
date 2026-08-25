@@ -34,7 +34,6 @@
                     type="button"
                     @click="aberto = true"
                     aria-label="Abrir menu"
-                    aria-expanded="false"
                     :aria-expanded="aberto.toString()"
                     class="w-11 h-11 flex items-center justify-center text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro rounded"
                 >
@@ -60,6 +59,7 @@
                         class="absolute right-0 top-0 bottom-0 w-80 max-w-[85vw] bg-azul-faixa flex flex-col overscroll-contain"
                         style="padding-bottom: env(safe-area-inset-bottom);"
                         @click.outside="aberto = false"
+                        x-trap.noscroll="aberto"
                     >
                         <div class="flex items-center justify-between px-5 h-[68px]">
                             <span class="sr-only">Menu</span>

@@ -11,7 +11,7 @@
 </head>
 <body class="antialiased bg-giz font-util" x-data="{ menuAberto: false }">
     <div class="lg:hidden fixed top-0 inset-x-0 z-40 bg-azul-faixa h-14 flex items-center justify-between px-4">
-        <button type="button" @click="menuAberto = true" aria-label="Abrir menu" class="w-10 h-10 flex items-center justify-center text-white"><x-icone nome="bars" classe="w-5 h-5" /></button>
+        <button type="button" @click="menuAberto = true" aria-label="Abrir menu" :aria-expanded="menuAberto.toString()" class="w-10 h-10 flex items-center justify-center text-white"><x-icone nome="bars" classe="w-5 h-5" /></button>
         <span class="text-white text-sm font-semibold">Painel</span>
         <div class="w-10"></div>
     </div>
@@ -20,6 +20,8 @@
         <aside
             :class="menuAberto ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
             class="fixed lg:sticky top-0 left-0 z-50 h-screen w-[260px] bg-azul-faixa flex flex-col transition-transform duration-200 shrink-0"
+            @keydown.escape.window="menuAberto = false"
+            x-trap.noscroll="menuAberto"
         >
             <div class="flex items-center justify-between px-5 h-16 shrink-0">
                 <a href="{{ route('painel.dashboard') }}" class="flex items-center gap-2">

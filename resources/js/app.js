@@ -1,6 +1,7 @@
 import Alpine from 'alpinejs';
 import collapse from '@alpinejs/collapse';
 import intersect from '@alpinejs/intersect';
+import focus from '@alpinejs/focus';
 
 const CHAVE_CONSENTIMENTO = 'icc_consentimento';
 const VERSAO_POLITICA = 1;
@@ -74,6 +75,7 @@ Alpine.store('ui', {
 
 Alpine.plugin(collapse);
 Alpine.plugin(intersect);
+Alpine.plugin(focus);
 window.Alpine = Alpine;
 Alpine.start();
 

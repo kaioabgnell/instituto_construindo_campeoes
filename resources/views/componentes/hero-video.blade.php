@@ -12,7 +12,7 @@
                 data-webm="{{ $banner->video_webm ? '/'.$banner->video_webm : '' }}"
             ></video>
         @elseif($banner && $banner->imagem)
-            <img src="/midia/{{ $banner->imagem }}" alt="" class="absolute inset-0 w-full h-full object-cover" fetchpriority="high" width="1920" height="1080">
+            <img src="/midia/{{ $banner->imagem }}" alt="{{ $banner->imagem_alt }}" class="absolute inset-0 w-full h-full object-cover" fetchpriority="high" width="1920" height="1080">
         @else
             <img src="/estaticos/img/hero-poster.jpg" alt="" class="absolute inset-0 w-full h-full object-cover" fetchpriority="high" width="1280" height="720">
         @endif
