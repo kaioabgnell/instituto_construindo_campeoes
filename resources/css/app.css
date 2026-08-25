@@ -311,8 +311,8 @@ select {
   font-size: clamp(2.75rem, 8vw, 6.5rem);
   line-height: 1;
   white-space: nowrap;
-  color: rgb(254 188 3 / .07);
-  -webkit-text-stroke: 1.5px rgb(254 188 3 / .18);
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(255 255 255 / .35);
   padding-inline: 1.25rem;
 }
 @media (prefers-reduced-motion: reduce) {
