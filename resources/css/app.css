@@ -1,0 +1,272 @@
+@import "tailwindcss";
+
+/* ══════════════════════════════════════════════════════════════
+   Fontes — auto-hospedadas, variáveis, subset latin (cobre pt-BR)
+   ══════════════════════════════════════════════════════════════ */
+@font-face {
+  font-family: "Archivo Var";
+  src: url("/estaticos/fontes/archivo-variable.woff2") format("woff2-variations"),
+       url("/estaticos/fontes/archivo-variable.woff2") format("woff2");
+  font-weight: 400 800;
+  font-stretch: 62.5% 125%;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 100%;
+}
+
+@font-face {
+  font-family: "Source Serif Var";
+  src: url("/estaticos/fontes/source-serif-4-variable.woff2") format("woff2-variations"),
+       url("/estaticos/fontes/source-serif-4-variable.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 100%;
+}
+
+@font-face {
+  font-family: "Source Serif Var";
+  src: url("/estaticos/fontes/source-serif-4-italic-variable.woff2") format("woff2-variations"),
+       url("/estaticos/fontes/source-serif-4-italic-variable.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Tokens de marca — Tailwind v4
+   ══════════════════════════════════════════════════════════════ */
+@theme {
+  --color-azul-faixa: #042D5F;
+  --color-azul-noite: #021A38;
+  --color-azul-clara: #0A4A93;
+  --color-verde-campo: #018239;
+  --color-verde-fundo: #016B2F;
+  --color-ouro: #FEBC03;
+  --color-ouro-escuro: #DDA300;
+
+  --color-giz: #F6F7F9;
+  --color-branco: #FFFFFF;
+  --color-grafite: #16202E;
+  --color-fumaca: #5A6675;
+  --color-linha: #E3E7EC;
+  --color-erro: #B3261E;
+
+  --font-display: "Archivo Var", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Source Serif Var", Georgia, "Times New Roman", serif;
+  --font-util: "Archivo Var", "Helvetica Neue", Arial, sans-serif;
+
+  --container-wrap: 1280px;
+
+  --ease-faixa: cubic-bezier(.16, 1, .3, 1);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Base
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-giz);
+  color: var(--color-grafite);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-wrap: balance;
+  margin: 0;
+  color: var(--color-azul-faixa);
+}
+
+h1 {
+  font-stretch: 125%;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: .94;
+  font-size: clamp(2.75rem, 6.2vw, 5.5rem);
+}
+
+h2 {
+  font-stretch: 122%;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1.0;
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+}
+
+h3 {
+  font-stretch: 115%;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  font-size: 1.375rem;
+}
+
+h4 {
+  font-stretch: 108%;
+  font-weight: 700;
+  line-height: 1.35;
+  font-size: 1.125rem;
+}
+
+p { margin: 0; }
+
+a {
+  color: var(--color-verde-fundo);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 2px solid var(--color-ouro);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--color-ouro);
+  color: var(--color-azul-faixa);
+}
+
+.sr-only-focusable:not(:focus) {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Elemento-assinatura — a faixa
+   ══════════════════════════════════════════════════════════════ */
+.faixa {
+  height: 14px;
+  background: var(--color-azul-faixa);
+  transform: rotate(-1.2deg) scaleX(1.06);
+  transform-origin: left center;
+}
+.faixa--ouro { background: var(--color-ouro); }
+.faixa--fina { height: 6px; }
+
+.grau {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  vertical-align: middle;
+}
+.grau i {
+  display: block;
+  width: 3px;
+  height: 14px;
+  background: var(--color-ouro);
+  border-radius: 1px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Tipografia utilitária
+   ══════════════════════════════════════════════════════════════ */
+.eyebrow {
+  font-family: var(--font-util);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 2px;
+  background: currentColor;
+  flex: none;
+}
+
+.prosa {
+  max-width: 68ch;
+  font-family: var(--font-body);
+}
+.prosa > * + * { margin-top: 1.35em; }
+.prosa h2, .prosa h3 { margin-top: 1.8em; margin-bottom: 0.5em; }
+.prosa ul, .prosa ol { padding-left: 1.4em; }
+.prosa li + li { margin-top: 0.5em; }
+.prosa li::marker { color: var(--color-verde-campo); }
+.prosa blockquote {
+  border-left: 3px solid var(--color-ouro);
+  padding-left: 1.2em;
+  font-style: italic;
+  color: var(--color-fumaca);
+}
+.prosa a { color: var(--color-verde-fundo); text-decoration: underline; text-underline-offset: 3px; }
+.prosa img { border-radius: 4px; }
+.prosa figcaption { font-size: 0.85rem; color: var(--color-fumaca); margin-top: 0.5em; }
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* ══════════════════════════════════════════════════════════════
+   Utilitários de forma
+   ══════════════════════════════════════════════════════════════ */
+.sombra-card {
+  box-shadow: 0 1px 2px rgb(4 45 95 / .06), 0 8px 24px -12px rgb(4 45 95 / .12);
+}
+
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: var(--color-giz); }
+::-webkit-scrollbar-thumb { background: var(--color-linha); border-radius: 6px; border: 3px solid var(--color-giz); }
+
+select {
+  background-color: var(--color-branco);
+  color: var(--color-grafite);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Revelar ao rolar
+   ══════════════════════════════════════════════════════════════ */
+[data-revelar] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 320ms var(--ease-faixa), transform 320ms var(--ease-faixa);
+}
+[data-revelar].revelado {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-revelar] { opacity: 1; transform: none; transition: none; }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Hero — Ken Burns do vídeo de fundo
+   ══════════════════════════════════════════════════════════════ */
+@keyframes kenburns {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #video-hero { animation: none !important; }
+}
