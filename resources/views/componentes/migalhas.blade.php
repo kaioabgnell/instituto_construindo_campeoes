@@ -4,7 +4,7 @@
         @foreach($itens as $indice => $item)
             <li class="flex items-center gap-1">
                 @if(!$loop->last)
-                    <a href="{{ $item['url'] }}" class="hover:underline">{{ $item['nome'] }}</a>
+                    <a href="{{ $item['url'] }}" class="hover:underline" style="color: inherit">{{ $item['nome'] }}</a>
                     <x-icone nome="chevron-right" classe="w-3 h-3 opacity-60" />
                 @else
                     <span aria-current="page">{{ $item['nome'] }}</span>

@@ -63,101 +63,119 @@
 
 /* ══════════════════════════════════════════════════════════════
    Base
+   Tudo aqui vive em @layer base — como as utilities do Tailwind v4
+   entram em @layer utilities, uma regra fora de qualquer layer
+   (CSS "não-camadeado") vence SEMPRE sobre uma regra camadeada,
+   não importa a especificidade. Sem isso, h1{color} e a{color}
+   abaixo bloqueiam qualquer .text-white vindo do Blade.
    ══════════════════════════════════════════════════════════════ */
-:root {
-  color-scheme: light;
-}
+@layer base {
+  :root {
+    color-scheme: light;
+  }
 
-html {
-  scroll-behavior: smooth;
-}
+  html {
+    scroll-behavior: smooth;
+  }
 
-body {
-  background: var(--color-giz);
-  color: var(--color-grafite);
-  font-family: var(--font-body);
-  font-size: 1.0625rem;
-  line-height: 1.7;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-}
+  body {
+    background: var(--color-giz);
+    color: var(--color-grafite);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
 
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-    scroll-behavior: auto !important;
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-wrap: balance;
+    margin: 0;
+    color: var(--color-azul-faixa);
+  }
+
+  h1 {
+    font-stretch: 125%;
+    text-transform: uppercase;
+    letter-spacing: -0.03em;
+    line-height: .94;
+    font-size: clamp(2.75rem, 6.2vw, 5.5rem);
+  }
+
+  h2 {
+    font-stretch: 122%;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 1.0;
+    font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  }
+
+  h3 {
+    font-stretch: 115%;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    font-size: 1.375rem;
+  }
+
+  h4 {
+    font-stretch: 108%;
+    font-weight: 700;
+    line-height: 1.35;
+    font-size: 1.125rem;
+  }
+
+  p { margin: 0; }
+
+  a {
+    color: var(--color-verde-fundo);
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+  a:hover { text-decoration-thickness: 2px; }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ouro);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: var(--color-ouro);
+    color: var(--color-azul-faixa);
+  }
+
+  .sr-only-focusable:not(:focus) {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
   }
 }
 
-h1, h2, h3, h4 {
-  font-family: var(--font-display);
-  font-weight: 800;
-  text-wrap: balance;
-  margin: 0;
-  color: var(--color-azul-faixa);
-}
-
-h1 {
-  font-stretch: 125%;
-  text-transform: uppercase;
-  letter-spacing: -0.03em;
-  line-height: .94;
-  font-size: clamp(2.75rem, 6.2vw, 5.5rem);
-}
-
-h2 {
-  font-stretch: 122%;
-  text-transform: uppercase;
-  letter-spacing: -0.02em;
-  line-height: 1.0;
-  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
-}
-
-h3 {
-  font-stretch: 115%;
-  letter-spacing: -0.01em;
-  line-height: 1.25;
-  font-size: 1.375rem;
-}
-
-h4 {
-  font-stretch: 108%;
-  font-weight: 700;
-  line-height: 1.35;
-  font-size: 1.125rem;
-}
-
-p { margin: 0; }
-
-a {
-  color: var(--color-verde-fundo);
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
-}
-a:hover { text-decoration-thickness: 2px; }
-
-:focus-visible {
-  outline: 2px solid var(--color-ouro);
-  outline-offset: 2px;
-  border-radius: 2px;
-}
-
-::selection {
-  background: var(--color-ouro);
-  color: var(--color-azul-faixa);
-}
-
-.sr-only-focusable:not(:focus) {
-  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+/* ══════════════════════════════════════════════════════════════
+   Logo em branco (filtro CSS — sem exigir um arquivo à parte)
+   brightness(0) escurece tudo para preto preservando o alfa;
+   invert(1) troca esse preto por branco. O header nunca fica sobre
+   fundo claro (é transparente sobre o hero ou navy ao rolar), então
+   a logo é sempre branca ali.
+   ══════════════════════════════════════════════════════════════ */
+.logo-branca {
+  filter: brightness(0) invert(1);
 }
 
 /* ══════════════════════════════════════════════════════════════

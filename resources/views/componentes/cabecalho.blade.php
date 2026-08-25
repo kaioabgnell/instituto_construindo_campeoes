@@ -13,15 +13,15 @@
 
     <div class="max-w-wrap mx-auto px-5 md:px-8 flex items-center justify-between h-[68px] md:h-[88px]">
         <a href="{{ route('home') }}" aria-label="Instituto Construindo Campeões — página inicial" class="shrink-0">
-            <img src="/estaticos/img/logo-horizontal.webp" alt="" width="168" height="41" class="h-8 md:h-10 w-auto" fetchpriority="high">
+            <img src="/estaticos/img/logo-horizontal.webp" alt="" width="168" height="41" class="logo-branca h-8 md:h-10 w-auto" fetchpriority="high">
         </a>
 
         <nav aria-label="Principal" class="hidden lg:flex items-center gap-8 font-util text-sm font-semibold text-white">
-            <a href="{{ route('home') }}" @if($rotaAtual==='home') aria-current="page" @endif class="hover:text-ouro transition-colors duration-150 {{ $rotaAtual==='home' ? 'text-ouro' : '' }}">Home</a>
-            <a href="{{ route('sobre') }}" @if($rotaAtual==='sobre') aria-current="page" @endif class="hover:text-ouro transition-colors duration-150 {{ $rotaAtual==='sobre' ? 'text-ouro' : '' }}">Sobre Nós</a>
-            <a href="{{ route('projetos.index') }}" @if($emProjetosEventos) aria-current="page" @endif class="hover:text-ouro transition-colors duration-150 {{ $emProjetosEventos ? 'text-ouro' : '' }}">Projetos e Eventos</a>
-            <a href="{{ route('noticias.index') }}" @if(str_starts_with($rotaAtual ?? '', 'noticias.')) aria-current="page" @endif class="hover:text-ouro transition-colors duration-150 {{ str_starts_with($rotaAtual ?? '', 'noticias.') ? 'text-ouro' : '' }}">Notícias</a>
-            <a href="{{ route('contato.index') }}" @if($rotaAtual==='contato.index') aria-current="page" @endif class="hover:text-ouro transition-colors duration-150 {{ $rotaAtual==='contato.index' ? 'text-ouro' : '' }}">Contato</a>
+            <a href="{{ route('home') }}" @if($rotaAtual==='home') aria-current="page" @endif class="hover:text-ouro transition-colors duration-150 {{ $rotaAtual==='home' ? 'text-ouro' : 'text-white' }}">Home</a>
+            <a href="{{ route('sobre') }}" @if($rotaAtual==='sobre') aria-current="page" @endif class="hover:text-ouro transition-colors duration-150 {{ $rotaAtual==='sobre' ? 'text-ouro' : 'text-white' }}">Sobre Nós</a>
+            <a href="{{ route('projetos.index') }}" @if($emProjetosEventos) aria-current="page" @endif class="hover:text-ouro transition-colors duration-150 {{ $emProjetosEventos ? 'text-ouro' : 'text-white' }}">Projetos e Eventos</a>
+            <a href="{{ route('noticias.index') }}" @if(str_starts_with($rotaAtual ?? '', 'noticias.')) aria-current="page" @endif class="hover:text-ouro transition-colors duration-150 {{ str_starts_with($rotaAtual ?? '', 'noticias.') ? 'text-ouro' : 'text-white' }}">Notícias</a>
+            <a href="{{ route('contato.index') }}" @if($rotaAtual==='contato.index') aria-current="page" @endif class="hover:text-ouro transition-colors duration-150 {{ $rotaAtual==='contato.index' ? 'text-ouro' : 'text-white' }}">Contato</a>
         </nav>
 
         <div class="flex items-center gap-3">
@@ -68,11 +68,11 @@
                             </button>
                         </div>
                         <nav aria-label="Menu mobile" class="flex flex-col gap-1 px-5 py-4 font-util font-semibold text-xl text-white">
-                            <a href="{{ route('home') }}" class="py-3 border-b border-white/10">Home</a>
-                            <a href="{{ route('sobre') }}" class="py-3 border-b border-white/10">Sobre Nós</a>
-                            <a href="{{ route('projetos.index') }}" class="py-3 border-b border-white/10">Projetos e Eventos</a>
-                            <a href="{{ route('noticias.index') }}" class="py-3 border-b border-white/10">Notícias</a>
-                            <a href="{{ route('contato.index') }}" class="py-3 border-b border-white/10">Contato</a>
+                            <a href="{{ route('home') }}" class="py-3 border-b border-white/10 text-white">Home</a>
+                            <a href="{{ route('sobre') }}" class="py-3 border-b border-white/10 text-white">Sobre Nós</a>
+                            <a href="{{ route('projetos.index') }}" class="py-3 border-b border-white/10 text-white">Projetos e Eventos</a>
+                            <a href="{{ route('noticias.index') }}" class="py-3 border-b border-white/10 text-white">Notícias</a>
+                            <a href="{{ route('contato.index') }}" class="py-3 border-b border-white/10 text-white">Contato</a>
                         </nav>
                         <div class="mt-auto px-5 py-6">
                             <x-botao :href="route('doe')" variante="primario" icone="hand-holding-heart" class="w-full">Doar agora</x-botao>

@@ -39,7 +39,7 @@ for (const nome of solid) {
   const arquivo = path.join(svgsBase, 'solid', `${nome}.svg`);
   if (!existsSync(arquivo)) { faltando.push(`solid/${nome}`); continue; }
   const { viewBox, d } = extrairPath(readFileSync(arquivo, 'utf8'));
-  simbolos += `<symbol id="${nome}" viewBox="${viewBox}"><path d="${d}"/></symbol>\n`;
+  simbolos += `<symbol id="${nome}" viewBox="${viewBox}"><path fill="currentColor" d="${d}"/></symbol>\n`;
   total++;
 }
 
@@ -47,7 +47,7 @@ for (const nome of brands) {
   const arquivo = path.join(svgsBase, 'brands', `${nome}.svg`);
   if (!existsSync(arquivo)) { faltando.push(`brands/${nome}`); continue; }
   const { viewBox, d } = extrairPath(readFileSync(arquivo, 'utf8'));
-  simbolos += `<symbol id="${nome}" viewBox="${viewBox}"><path d="${d}"/></symbol>\n`;
+  simbolos += `<symbol id="${nome}" viewBox="${viewBox}"><path fill="currentColor" d="${d}"/></symbol>\n`;
   total++;
 }
 
