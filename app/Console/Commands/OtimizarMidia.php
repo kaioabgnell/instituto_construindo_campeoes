@@ -162,8 +162,8 @@ class OtimizarMidia extends Command
 
         $manager = new \Intervention\Image\ImageManager(new \Intervention\Image\Drivers\Gd\Driver);
 
-        $fundo = $manager->create(1200, 630)->fill('#042D5F');
-        $marca = $manager->read($logo)->scale(height: 380);
+        $fundo = $manager->create(1200, 630)->fill('#F6F7F9');
+        $marca = $manager->read($logo)->scale(height: 480);
 
         $x = (int) ((1200 - $marca->width()) / 2);
         $y = (int) ((630 - $marca->height()) / 2);
