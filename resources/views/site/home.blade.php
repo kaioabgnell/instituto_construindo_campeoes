@@ -5,7 +5,7 @@
 
     {{-- Chamada de doação --}}
     <section class="bg-azul-faixa relative overflow-hidden">
-        <div class="absolute top-0 inset-x-0 z-10"><div class="faixa faixa--ouro"></div></div>
+        <div class="absolute top-0 inset-x-0 z-20 h-[3px] bg-gradient-to-r from-azul-clara via-azul-clara/60 to-ouro"></div>
         <x-letreiro texto="SUA DOAÇÃO TRANSFORMA VIDAS" :repeticoes="5" :duracao="70" />
         <div class="relative z-10 max-w-wrap mx-auto px-5 md:px-8 py-10 flex flex-col md:flex-row md:items-center gap-6 justify-between">
             <div class="space-y-2">
