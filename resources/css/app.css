@@ -183,7 +183,7 @@
    ══════════════════════════════════════════════════════════════ */
 .faixa {
   height: 14px;
-  background: var(--color-azul-faixa);
+  background: #febc02;
   transform: rotate(-1.2deg) scaleX(1.06);
   transform-origin: left center;
 }
