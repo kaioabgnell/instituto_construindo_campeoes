@@ -303,6 +303,6 @@ Os 4 ativos em `docs/imgs/` mapeiam exatamente nos 4 pilares. Essa correspondên
 - Nunca um pilar sem overlay: o texto branco em cima exige.
 - `object-fit: cover` com `object-position` definido por pilar (a foto de educação é vertical e o rosto está no terço superior).
 
-**Vídeo do hero** (`video-home.mp4`, 1280×720, 10 s, H.264+AAC, 2,2 MB): golden hour, bola em quadra de concreto com pés de crianças, depois mãos empilhadas em círculo. Áudio é removido no reencode (o vídeo é sempre `muted`). Ver spec 06 §4.
+**Vídeo do hero** (`home-video-bg.mp4`, 1280×720, 10 s, H.264+AAC, 2,5 MB): crianças treinando artes marciais em dojô — chutes em sequência de faixa branca, formação em kung fu com faixas amarelas, close nos pés descalços no tatame. Liga direto com a faixa da logo. Áudio é removido no reencode (o vídeo é sempre `muted`). Ver spec 06 §4.
 
 `alt` de toda imagem de conteúdo é campo obrigatório no painel — sem `alt` não salva. Imagem puramente decorativa recebe `alt=""`.

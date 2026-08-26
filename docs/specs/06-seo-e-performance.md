@@ -209,24 +209,24 @@ projetos/2026/08/campeoes-do-amanha-01K2X-800.avif
 
 ## 4. Vídeo do hero
 
-Origem: `docs/imgs/video-home.mp4` — 1280×720, 10 s, H.264 + AAC, 2,2 MB.
+Origem: `docs/imgs/home-video-bg.mp4` — 1280×720, 10 s, H.264 + AAC, 2,2 MB.
 
 Reencode (comando `midia:otimizar`, via `ffmpeg`):
 
 ```bash
 # MP4 (H.264) — compatibilidade universal, inclusive Safari
-ffmpeg -i docs/imgs/video-home.mp4 -an \
+ffmpeg -i docs/imgs/home-video-bg.mp4 -an \
   -c:v libx264 -profile:v high -level 4.0 -crf 28 -preset slow \
   -pix_fmt yuv420p -vf "scale=1280:-2" -movflags +faststart \
   public/estaticos/video/home-hero.mp4
 
 # WebM (VP9) — menor, para quem suporta
-ffmpeg -i docs/imgs/video-home.mp4 -an \
+ffmpeg -i docs/imgs/home-video-bg.mp4 -an \
   -c:v libvpx-vp9 -crf 36 -b:v 0 -row-mt 1 -vf "scale=1280:-2" \
   public/estaticos/video/home-hero.webm
 
 # Poster — frame 2,5 s (bola em foco, luz cheia)
-ffmpeg -ss 2.5 -i docs/imgs/video-home.mp4 -frames:v 1 -q:v 2 \
+ffmpeg -ss 2.5 -i docs/imgs/home-video-bg.mp4 -frames:v 1 -q:v 2 \
   public/estaticos/img/hero-poster.jpg
 cwebp -q 80 public/estaticos/img/hero-poster.jpg -o public/estaticos/img/hero-poster.webp
 # AVIF via ffmpeg (libaom) ou avifenc

@@ -69,7 +69,7 @@ Conforme spec 07 §1.
 ```
 
 - **Altura:** `min(88vh, 820px)`, mínimo 560 px. `min-height` em `svh` para não pular com a barra do navegador mobile.
-- **Vídeo:** `docs/imgs/video-home.mp4` reencodado (spec 06 §4). `<video autoplay muted loop playsinline preload="none" poster="…">`, `object-fit: cover`, `aria-hidden="true"`. Ken Burns `scale 1→1.06` em 20 s alternado.
+- **Vídeo:** `docs/imgs/home-video-bg.mp4` reencodado (spec 06 §4). `<video autoplay muted loop playsinline preload="none" poster="…">`, `object-fit: cover`, `aria-hidden="true"`. Ken Burns `scale 1→1.06` em 20 s alternado.
 - **Scrim:** `linear-gradient(105deg, rgb(2 26 56 / .90) 0%, rgb(2 26 56 / .72) 45%, rgb(2 26 56 / .35) 100%)`. Garante contraste ≥ 7:1 do texto branco em qualquer frame.
 - **Carregamento condicional** (`hero-video.js`): o `<source>` só é injetado se — `matchMedia('(prefers-reduced-motion: no-preference)')` **e** `innerWidth >= 768` **e** `navigator.connection?.saveData !== true` **e** `effectiveType` não em `['slow-2g','2g']`. A injeção acontece em `requestIdleCallback` **depois** do evento `load`, para o vídeo nunca competir com o LCP. Fora dessas condições fica o poster.
 - **LCP:** é o `<h1>`, não o vídeo. O poster é `AVIF` ≤ 40 KB com `fetchpriority="high"`.

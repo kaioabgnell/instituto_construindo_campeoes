@@ -47,10 +47,10 @@ class OtimizarMidia extends Command
 
     protected function processarVideo(): void
     {
-        $origem = "{$this->origem}/video-home.mp4";
+        $origem = "{$this->origem}/home-video-bg.mp4";
 
         if (! File::exists($origem)) {
-            $this->warn('video-home.mp4 não encontrado em docs/imgs — pulando.');
+            $this->warn('home-video-bg.mp4 não encontrado em docs/imgs — pulando.');
 
             return;
         }
