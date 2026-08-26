@@ -2,13 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\LimpaCacheDaHome;
 use App\Models\Concerns\TemSlug;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Noticia extends Model
 {
-    use TemSlug, SoftDeletes;
+    use LimpaCacheDaHome, TemSlug, SoftDeletes;
 
     protected $fillable = [
         'categoria_id', 'titulo', 'slug', 'resumo', 'corpo',

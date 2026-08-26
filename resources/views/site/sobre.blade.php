@@ -22,7 +22,7 @@
                 <p class="eyebrow">Nossa trajetória</p>
                 <h2>{{ $historia?->titulo }}</h2>
                 <div class="prosa text-fumaca">{!! $historia?->corpo !!}</div>
-                <x-no-faixa />
+
             </div>
         </div>
     </section>

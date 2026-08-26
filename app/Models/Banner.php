@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\LimpaCacheDaHome;
 use Illuminate\Database\Eloquent\Model;
 
 class Banner extends Model
 {
+    use LimpaCacheDaHome;
+
     protected $fillable = [
         'eyebrow', 'titulo', 'subtitulo', 'tipo',
         'imagem', 'imagem_alt', 'video', 'video_webm', 'poster',
