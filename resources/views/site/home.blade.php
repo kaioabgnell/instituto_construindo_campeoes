@@ -3,25 +3,25 @@
 @section('conteudo')
     <x-hero-video :banner="$banners->first()" />
 
-    {{-- Chamada de doação --}}
+    {{-- Conselho de Campeões — próximo passo --}}
+    @if($expansaoInterior)
     <section class="bg-azul-faixa relative overflow-hidden">
         <div class="absolute top-0 inset-x-0 z-20 h-[3px] bg-gradient-to-r from-azul-clara via-azul-clara/60 to-ouro"></div>
-        <x-letreiro texto="SUA DOAÇÃO TRANSFORMA VIDAS" :repeticoes="5" :duracao="70" />
-        <div class="relative z-10 max-w-wrap mx-auto px-5 md:px-8 py-10 flex flex-col md:flex-row md:items-center gap-6 justify-between">
-            <div class="space-y-2">
-                <p class="eyebrow text-ouro">Apoie</p>
-                <p class="text-white text-lg md:text-xl font-body max-w-xl">{{ \Illuminate\Support\Str::of($doeIntro?->corpo ?? '')->stripTags() }}</p>
-                <div class="flex items-center gap-2 pt-1">
-                    <span class="text-white/70 text-sm font-util">Chave PIX:</span>
-                    <span class="text-white text-sm font-util font-semibold">{{ \App\Models\Configuracao::valor('pix_chave') }}</span>
-                    <button type="button" data-copiar="{{ \App\Models\Configuracao::valor('pix_chave') }}" data-copiado-rotulo="Copiado" data-mensagem-copia="Chave PIX copiada." class="text-ouro text-sm font-util font-semibold underline underline-offset-2">copiar</button>
-                </div>
+        <x-letreiro texto="MAIS EVENTOS NO INTERIOR DE GOIÁS" :repeticoes="5" :duracao="70" />
+        <div class="relative z-10 max-w-wrap mx-auto px-5 md:px-8 py-14 md:py-16 flex flex-col md:flex-row md:items-center gap-8 justify-between">
+            <div class="space-y-3 md:max-w-2xl">
+                @if($expansaoInterior->subtitulo)
+                    <p class="eyebrow text-ouro">{{ $expansaoInterior->subtitulo }}</p>
+                @endif
+                <h2 class="text-white">{{ $expansaoInterior->titulo }}</h2>
+                <div class="prosa text-white/80 text-base md:text-lg">{!! $expansaoInterior->corpo !!}</div>
             </div>
             <div class="flex gap-3 shrink-0">
-                <x-botao :href="route('doe')" variante="primario" tamanho="lg" icone="hand-holding-heart">Doar agora</x-botao>
+                <x-botao :href="route('eventos.index')" variante="primario" tamanho="lg" icone="calendar-days">Ver agenda de eventos</x-botao>
             </div>
         </div>
     </section>
+    @endif
 
     {{-- Resumo institucional --}}
     <section class="sec py-20 md:py-28" data-revelar>
@@ -30,17 +30,6 @@
                 <p class="eyebrow">Quem somos</p>
                 <h2>{{ $resumo?->titulo }}</h2>
                 <div class="prosa text-fumaca">{!! $resumo?->corpo !!}</div>
-
-                @if($expansaoInterior)
-                    <div class="border-l-4 border-ouro bg-giz rounded-r p-5 md:p-6 space-y-2">
-                        @if($expansaoInterior->subtitulo)
-                            <p class="eyebrow text-verde-fundo text-xs">{{ $expansaoInterior->subtitulo }}</p>
-                        @endif
-                        <h3 class="text-lg">{{ $expansaoInterior->titulo }}</h3>
-                        <div class="prosa text-fumaca text-sm leading-relaxed">{!! $expansaoInterior->corpo !!}</div>
-                    </div>
-                @endif
-
                 <a href="{{ route('sobre') }}" class="inline-flex items-center gap-2 font-util font-semibold text-verde-fundo">
                     Conheça nossa história <x-icone nome="arrow-right" classe="w-4 h-4" />
                 </a>

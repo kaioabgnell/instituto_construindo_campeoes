@@ -31,7 +31,6 @@ class HomeController extends Controller
                 'numeros' => NumeroImpacto::ativo()->ordenado()->get(),
                 'noticias' => Noticia::publicado()->with('categoria')->latest('publicado_em')->take(3)->get(),
                 'depoimento' => Depoimento::ativo()->ordenado()->first(),
-                'doeIntro' => TextoInstitucional::porChave('doe_intro'),
             ];
         });
 
