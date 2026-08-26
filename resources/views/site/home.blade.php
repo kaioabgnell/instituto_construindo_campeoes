@@ -30,6 +30,17 @@
                 <p class="eyebrow">Quem somos</p>
                 <h2>{{ $resumo?->titulo }}</h2>
                 <div class="prosa text-fumaca">{!! $resumo?->corpo !!}</div>
+
+                @if($expansaoInterior)
+                    <div class="border-l-4 border-ouro bg-giz rounded-r p-5 md:p-6 space-y-2">
+                        @if($expansaoInterior->subtitulo)
+                            <p class="eyebrow text-verde-fundo text-xs">{{ $expansaoInterior->subtitulo }}</p>
+                        @endif
+                        <h3 class="text-lg">{{ $expansaoInterior->titulo }}</h3>
+                        <div class="prosa text-fumaca text-sm leading-relaxed">{!! $expansaoInterior->corpo !!}</div>
+                    </div>
+                @endif
+
                 <a href="{{ route('sobre') }}" class="inline-flex items-center gap-2 font-util font-semibold text-verde-fundo">
                     Conheça nossa história <x-icone nome="arrow-right" classe="w-4 h-4" />
                 </a>

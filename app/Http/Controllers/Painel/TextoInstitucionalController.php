@@ -12,6 +12,7 @@ class TextoInstitucionalController extends Controller
 {
     protected array $ondeAparece = [
         'home_resumo' => 'Home — seção "Resumo institucional"',
+        'home_expansao_interior' => 'Home — destaque "Conselho de Campeões" (dentro do resumo institucional)',
         'sobre_historia' => 'Sobre Nós — seção "História"',
         'missao' => 'Sobre Nós — card de Missão',
         'visao' => 'Sobre Nós — card de Visão',

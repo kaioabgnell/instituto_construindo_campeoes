@@ -17,6 +17,12 @@ class TextoInstitucionalSeeder extends Seeder
                 'corpo' => "<p>O Instituto Construindo Campeões nasceu do desejo de ampliar o alcance de ações sociais, esportivas e educativas no Estado de Goiás por meio de projetos estruturados, acessíveis e transformadores. Ao longo da sua história, a instituição passou por um processo evolutivo que reflete seu crescimento e seu compromisso com a melhoria contínua.</p><p>Trabalhamos com o esporte como porta de entrada. É pelo tatame, pela quadra e pelo campo que crianças e jovens chegam até nós — e é pela educação, pela cultura e pela cidadania que eles seguem. Cada projeto é desenhado para valorizar a identidade e a diversidade do povo goiano, sempre com sustentabilidade, acessibilidade e inclusão social como prioridade.</p>",
             ],
             [
+                'chave' => 'home_expansao_interior',
+                'titulo' => 'Conselho de Campeões: eventos mais perto de casa',
+                'subtitulo' => 'PRÓXIMO PASSO',
+                'corpo' => "<p>Hoje, competir de verdade quase sempre significa viajar até Goiânia. É difícil para um professor do interior organizar um evento à altura sem se deslocar até a capital — e é exatamente isso que o Instituto quer mudar.</p><p>Está em construção o <strong>Conselho de Campeões</strong>, uma frente dedicada a levar competições e eventos de qualidade para dentro do interior de Goiás, para que nenhum aluno precise sair da sua cidade para viver a experiência de competir.</p>",
+            ],
+            [
                 'chave' => 'sobre_historia',
                 'titulo' => 'Uma história construída em Goiás',
                 'subtitulo' => 'NOSSA TRAJETÓRIA',

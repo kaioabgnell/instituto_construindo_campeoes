@@ -19,6 +19,7 @@ class HomeController extends Controller
             return [
                 'banners' => Banner::vigente()->ordenado()->get(),
                 'resumo' => TextoInstitucional::porChave('home_resumo'),
+                'expansaoInterior' => TextoInstitucional::porChave('home_expansao_interior'),
                 'pilares' => collect(config('instituto.pilares'))->map(fn ($pilar) => [
                     'chave' => $pilar,
                     'rotulo' => config("instituto.pilares_rotulo.{$pilar}"),

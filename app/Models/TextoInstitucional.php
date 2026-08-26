@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\LimpaCacheDaHome;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
 
 class TextoInstitucional extends Model
 {
+    use LimpaCacheDaHome;
+
     protected $table = 'textos_institucionais';
 
     protected $fillable = ['chave', 'titulo', 'subtitulo', 'corpo', 'imagem', 'imagem_alt', 'ordem'];
