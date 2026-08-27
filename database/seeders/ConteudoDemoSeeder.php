@@ -22,7 +22,7 @@ class ConteudoDemoSeeder extends Seeder
     protected ProcessadorDeImagem $processador;
 
     protected array $fotosPorPilar = [
-        'esporte' => 'pexels-nguyendesigner-36871480.jpg',
+        'esporte' => 'boxe-crianca.jpg',
         'educacao' => 'pexels-tobitnazar-3087286.jpg',
         'cidadania' => 'pexels-samuel-willian-1842480979-28969757.jpg',
         'transformacao' => 'pexels-tosin-olowoleni-2148141635-30043532.jpg',

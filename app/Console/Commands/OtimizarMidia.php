@@ -121,7 +121,7 @@ class OtimizarMidia extends Command
         $this->info('Gerando variantes das fotos dos pilares…');
 
         $mapa = [
-            'pexels-nguyendesigner-36871480.jpg' => 'esporte',
+            'boxe-crianca.jpg' => 'esporte',
             'pexels-tobitnazar-3087286.jpg' => 'educacao',
             'pexels-samuel-willian-1842480979-28969757.jpg' => 'cidadania',
             'pexels-tosin-olowoleni-2148141635-30043532.jpg' => 'transformacao',
