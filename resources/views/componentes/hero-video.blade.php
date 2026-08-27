@@ -1,5 +1,5 @@
 @props(['banner'])
-<section class="relative min-h-[560px] overflow-hidden" style="height: min(88svh, 820px)">
+<section class="relative min-h-[480px] md:min-h-[560px] max-h-[640px] md:max-h-[820px] h-[78svh] md:h-[88svh] overflow-hidden">
     <div class="absolute inset-0 bg-azul-noite">
         @if($banner && $banner->tipo === 'video' && $banner->video)
             <video

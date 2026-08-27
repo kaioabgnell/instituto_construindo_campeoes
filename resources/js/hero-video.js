@@ -5,9 +5,8 @@ export function iniciarHeroVideo() {
     const conexao = navigator.connection;
     const podeCarregar =
         window.matchMedia('(prefers-reduced-motion: no-preference)').matches &&
-        window.innerWidth >= 768 &&
         conexao?.saveData !== true &&
-        !['slow-2g', '2g'].includes(conexao?.effectiveType);
+        !['slow-2g', '2g', '3g'].includes(conexao?.effectiveType);
 
     if (!podeCarregar) return;
 

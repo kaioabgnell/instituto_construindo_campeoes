@@ -68,10 +68,10 @@ Conforme spec 07 §1.
 └──────────────── .faixa ───────────────────────────────────────────────┘
 ```
 
-- **Altura:** `min(88vh, 820px)`, mínimo 560 px. `min-height` em `svh` para não pular com a barra do navegador mobile.
-- **Vídeo:** `docs/imgs/home-video-bg.mp4` reencodado (spec 06 §4). `<video autoplay muted loop playsinline preload="none" poster="…">`, `object-fit: cover`, `aria-hidden="true"`. Ken Burns `scale 1→1.06` em 20 s alternado.
+- **Altura:** responsiva — mobile `min(78svh, 640px)`, mínimo 480 px; desktop (`md:`) `min(88svh, 820px)`, mínimo 560 px. Menor no mobile para não exigir um corte horizontal tão agressivo de um vídeo 16:9 numa tela estreita e alta. `svh` para não pular com a barra do navegador mobile.
+- **Vídeo:** `docs/imgs/0827.mp4` reencodado (spec 06 §4). `<video autoplay muted loop playsinline preload="none" poster="…">`, `object-fit: cover`, `aria-hidden="true"`. Ken Burns `scale 1→1.06` em 20 s alternado.
 - **Scrim:** `linear-gradient(105deg, rgb(2 26 56 / .90) 0%, rgb(2 26 56 / .72) 45%, rgb(2 26 56 / .35) 100%)`. Garante contraste ≥ 7:1 do texto branco em qualquer frame.
-- **Carregamento condicional** (`hero-video.js`): o `<source>` só é injetado se — `matchMedia('(prefers-reduced-motion: no-preference)')` **e** `innerWidth >= 768` **e** `navigator.connection?.saveData !== true` **e** `effectiveType` não em `['slow-2g','2g']`. A injeção acontece em `requestIdleCallback` **depois** do evento `load`, para o vídeo nunca competir com o LCP. Fora dessas condições fica o poster.
+- **Carregamento condicional** (`hero-video.js`): o `<source>` só é injetado se — `matchMedia('(prefers-reduced-motion: no-preference)')` **e** `navigator.connection?.saveData !== true` **e** `effectiveType` não em `['slow-2g','2g','3g']`. Roda em qualquer largura de tela, inclusive mobile — a proteção contra lentidão é por tipo de conexão, não por tamanho de viewport. A injeção acontece em `requestIdleCallback` **depois** do evento `load`, para o vídeo nunca competir com o LCP. Fora dessas condições fica o poster.
 - **LCP:** é o `<h1>`, não o vídeo. O poster é `AVIF` ≤ 40 KB com `fetchpriority="high"`.
 - **Controle de pausa:** obrigatório (WCAG 2.2.2). Botão 40 px, canto inferior direito do hero, ícone `fa-pause`/`fa-play`, `aria-label` alternando, `aria-pressed`, estado em `localStorage`.
 - **Conteúdo:** vem do banner ativo de menor `ordem` com `tipo=video`. Título, subtítulo e CTAs editáveis. Se não houver banner válido → fallback codificado com o slogan.

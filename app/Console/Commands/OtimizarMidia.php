@@ -47,10 +47,10 @@ class OtimizarMidia extends Command
 
     protected function processarVideo(): void
     {
-        $origem = "{$this->origem}/home-video-bg.mp4";
+        $origem = "{$this->origem}/0827.mp4";
 
         if (! File::exists($origem)) {
-            $this->warn('home-video-bg.mp4 não encontrado em docs/imgs — pulando.');
+            $this->warn('0827.mp4 não encontrado em docs/imgs — pulando.');
 
             return;
         }
@@ -72,6 +72,7 @@ class OtimizarMidia extends Command
 
         $this->rodar([
             'ffmpeg', '-y', '-v', 'error', '-ss', '2.5', '-i', $origem, '-frames:v', '1', '-q:v', '2',
+            '-vf', 'scale=1280:-2',
             "{$this->destinoImg}/hero-poster.jpg",
         ]);
 
