@@ -21,7 +21,7 @@
 
     <div class="relative h-full flex flex-col justify-end pb-16 md:pb-20">
         <div class="max-w-wrap mx-auto px-5 md:px-8 w-full">
-            <div class="max-w-2xl space-y-6">
+            <div class="max-w-4xl space-y-6">
                 @if($banner?->eyebrow)
                     <p class="eyebrow text-ouro">{{ $banner->eyebrow }}</p>
                 @endif
