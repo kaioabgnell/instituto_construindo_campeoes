@@ -46,7 +46,7 @@
     <FilesMatch "\.(css|js|woff2|webp|avif|jpg|jpeg|png|svg|mp4|webm)$">
         Header set Cache-Control "public, max-age=31536000, immutable"
     </FilesMatch>
-</IfModule>
 
-# Permite seek/streaming do vídeo do hero
-Header set Accept-Ranges bytes
+    # Permite seek/streaming do vídeo do hero
+    Header set Accept-Ranges bytes
+</IfModule>
