@@ -19,11 +19,17 @@ jobs:
         with:
           node-version: '18'
 
-      # - name: 🛠️ Instalar dependências Node
-      #   run: npm ci
+      - name: 🛠️ Instalar dependências Node
+        run: npm ci
 
-      # - name: 🏗️ Build assets (Vite)
-      #   run: npm run build
+      - name: 🏗️ Build assets (Vite)
+        run: npm run build
+
+      - name: 🖼️ Gerar sprite de ícones
+        run: node scripts/gerar-sprite-icones.mjs
+
+      - name: 📁 Garantir pasta public/midia (uploads do painel)
+        run: mkdir -p public/midia && touch public/midia/.gitkeep
 
       - name: 📂 Deploy Laravel (exceto public/)
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5

@@ -38,8 +38,8 @@ return [
 
         'public' => [
             'driver' => 'local',
-            'root' => storage_path('app/public'),
-            'url' => env('APP_URL').'/storage',
+            'root' => public_path('midia'),
+            'url' => env('APP_URL').'/midia',
             'visibility' => 'public',
             'throw' => false,
         ],
