@@ -18,13 +18,6 @@
                 </div>
                 <x-painel.campo nome="parceiros" rotulo="Parceiros" tipo="textarea" :valor="$projeto->parceiros" ajuda="Um por linha." />
             </div>
-
-            @if($projeto->exists)
-                <div class="bg-white border border-linha rounded p-6">
-                    <h2 class="text-base font-semibold mb-4">Galeria</h2>
-                    <x-painel.upload-galeria tipo="projetos" :id="$projeto->id" :imagens="$projeto->imagens" />
-                </div>
-            @endif
         </div>
 
         <div class="lg:col-span-4 space-y-6">
@@ -61,4 +54,17 @@
             </div>
         </div>
     </form>
+
+    {{-- A galeria tem formulários próprios (envio, exclusão e reordenação), então fica
+         fora do form principal: <form> aninhado é HTML inválido — o navegador fecha o
+         form externo no primeiro </form>, o que jogava a coluna lateral e o botão Salvar
+         para fora dele. Mesmo arranjo de painel/galerias/form.blade.php. --}}
+    @if($projeto->exists)
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-8 bg-white border border-linha rounded p-6">
+                <h2 class="text-base font-semibold mb-4">Galeria</h2>
+                <x-painel.upload-galeria tipo="projetos" :id="$projeto->id" :imagens="$projeto->imagens" />
+            </div>
+        </div>
+    @endif
 @endsection

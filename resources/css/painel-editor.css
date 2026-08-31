@@ -1,0 +1,50 @@
+/* ══════════════════════════════════════════════════════════════
+   EasyMDE — barra de ferramentas
+   Os ícones são SVG inline definidos em resources/js/painel.js.
+   Os seletores são prefixados com .EasyMDEContainer para ganhar das
+   regras do easymde.min.css por especificidade — assim não dependem
+   da ordem em que os dois arquivos entram na página (ambos vêm de
+   import dinâmico em painel.js). Onde a classe aparece repetida, é
+   para desempatar com uma regra do easymde de mesma especificidade.
+   ══════════════════════════════════════════════════════════════ */
+.EasyMDEContainer.EasyMDEContainer .editor-toolbar {
+  border-color: #E3E7EC;
+  background: #FFFFFF;
+}
+.EasyMDEContainer .editor-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #5A6675;
+}
+.EasyMDEContainer .editor-toolbar button svg {
+  width: 17px;
+  height: 17px;
+}
+.EasyMDEContainer .editor-toolbar button:hover,
+.EasyMDEContainer .editor-toolbar button.active {
+  color: #042D5F;
+  background: #F6F7F9;
+  border-color: #E3E7EC;
+}
+.EasyMDEContainer.EasyMDEContainer .editor-toolbar i.separator {
+  border-left-color: #E3E7EC;
+  border-right-color: #FFFFFF;
+}
+/* O dígito de heading-2/3 vem do ::after do EasyMDE; como o botão é
+   flex, ele fica alinhado ao lado do "H" sem o deslocamento original. */
+.EasyMDEContainer .editor-toolbar button.heading-2::after,
+.EasyMDEContainer .editor-toolbar button.heading-3::after {
+  top: 0;
+  font-size: 70%;
+  align-self: flex-end;
+  padding-bottom: 3px;
+}
+.EasyMDEContainer.EasyMDEContainer .CodeMirror {
+  border-color: #E3E7EC;
+  color: #16202E;
+  font-family: Georgia, "Times New Roman", serif;
+}
+.EasyMDEContainer.EasyMDEContainer .CodeMirror-focused {
+  border-color: #0A4A93;
+}

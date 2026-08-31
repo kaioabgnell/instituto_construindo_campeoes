@@ -17,13 +17,6 @@
                     @error('corpo')<p class="text-xs text-erro mt-1">{{ $message }}</p>@enderror
                 </div>
             </div>
-
-            @if($noticia->exists)
-                <div class="bg-white border border-linha rounded p-6">
-                    <h2 class="text-base font-semibold mb-4">Galeria</h2>
-                    <x-painel.upload-galeria tipo="noticias" :id="$noticia->id" :imagens="$noticia->imagens" />
-                </div>
-            @endif
         </div>
 
         <div class="lg:col-span-4 space-y-6">
@@ -51,4 +44,17 @@
             </div>
         </div>
     </form>
+
+    {{-- A galeria tem formulários próprios (envio, exclusão e reordenação), então fica
+         fora do form principal: <form> aninhado é HTML inválido — o navegador fecha o
+         form externo no primeiro </form>, o que jogava a coluna lateral e o botão Salvar
+         para fora dele. Mesmo arranjo de painel/galerias/form.blade.php. --}}
+    @if($noticia->exists)
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-8 bg-white border border-linha rounded p-6">
+                <h2 class="text-base font-semibold mb-4">Galeria</h2>
+                <x-painel.upload-galeria tipo="noticias" :id="$noticia->id" :imagens="$noticia->imagens" />
+            </div>
+        </div>
+    @endif
 @endsection

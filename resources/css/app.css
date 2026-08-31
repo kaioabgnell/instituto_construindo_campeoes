@@ -168,6 +168,21 @@
 }
 
 /* ══════════════════════════════════════════════════════════════
+   Alpine — x-cloak
+   O Alpine só remove o atributo x-cloak depois de inicializar, e é
+   o CSS que precisa esconder o elemento até lá. Sem esta regra, todo
+   elemento com x-cloak aparece durante o carregamento — era o caso do
+   modal de confirmação de exclusão, que piscava em tela cheia e sem
+   texto (o x-text ainda não havia rodado) em toda página do painel.
+   Fica fora de @layer de propósito: regra sem camada vence as
+   utilities do Tailwind, então ganha do `flex`/`grid`/`block` que o
+   elemento também carrega. O !important cobre utilities marcadas.
+   ══════════════════════════════════════════════════════════════ */
+[x-cloak] {
+  display: none !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
    Logo em branco (filtro CSS — sem exigir um arquivo à parte)
    brightness(0) escurece tudo para preto preservando o alfa;
    invert(1) troca esse preto por branco. O header nunca fica sobre
