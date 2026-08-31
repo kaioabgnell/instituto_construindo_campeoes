@@ -6,7 +6,7 @@
 
     <div class="max-w-wrap mx-auto px-5 md:px-8 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
         <div class="stack space-y-4">
-            <img src="/estaticos/img/logo-quadrada.webp" alt="Instituto Construindo Campeões" width="120" height="80" class="h-16 w-auto" loading="lazy">
+            <img src="/estaticos/img/logo-quadrada.webp" alt="Instituto Construindo Campeões" width="192" height="128" class="logo-branca h-28 md:h-32 w-auto" loading="lazy">
             <p class="font-body italic text-white/70">{{ config('instituto.slogan') }}</p>
             <div class="flex items-center gap-3 pt-2">
                 @foreach([

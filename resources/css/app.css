@@ -185,9 +185,9 @@
 /* ══════════════════════════════════════════════════════════════
    Logo em branco (filtro CSS — sem exigir um arquivo à parte)
    brightness(0) escurece tudo para preto preservando o alfa;
-   invert(1) troca esse preto por branco. O header nunca fica sobre
-   fundo claro (é transparente sobre o hero ou navy ao rolar), então
-   a logo é sempre branca ali.
+   invert(1) troca esse preto por branco. Usada no cabeçalho, que
+   nunca fica sobre fundo claro (é transparente sobre o hero ou navy
+   ao rolar), e no rodapé, que é sempre azul-noite.
    ══════════════════════════════════════════════════════════════ */
 .logo-branca {
   filter: brightness(0) invert(1);
