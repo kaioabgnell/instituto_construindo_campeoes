@@ -25,7 +25,12 @@
                 @if($banner?->eyebrow)
                     <p class="eyebrow text-ouro">{{ $banner->eyebrow }}</p>
                 @endif
-                <h1 class="text-white">{{ $banner->titulo ?? 'OPORTUNIDADES QUE TRANSFORMAM VIDAS' }}</h1>
+                {{-- Em telas largas e baixas (ex.: monitor 1792×740) o clamp() global do h1 (só em vw)
+                     não acompanha a altura do herói, que encolhe via svh/min-h/max-h — o título fica
+                     grande demais para a caixa e invade a faixa do cabeçalho fixo. Abaixo de 760px de
+                     altura (só a partir do desktop, para não afetar o mobile), o tamanho passa a
+                     responder à altura da viewport em vez da largura. --}}
+                <h1 class="text-white md:[@media(max-height:760px)]:text-[clamp(2.25rem,6vh,3.75rem)]">{{ $banner->titulo ?? 'OPORTUNIDADES QUE TRANSFORMAM VIDAS' }}</h1>
                 @if($banner?->subtitulo)
                     <p class="text-lead text-white/85 text-lg md:text-xl max-w-xl">{{ $banner->subtitulo }}</p>
                 @endif
