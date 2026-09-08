@@ -19,18 +19,20 @@
         <div class="absolute inset-0" style="background: linear-gradient(105deg, rgb(2 26 56 / .90) 0%, rgb(2 26 56 / .72) 45%, rgb(2 26 56 / .35) 100%)"></div>
     </div>
 
-    <div class="relative h-full flex flex-col justify-end pb-16 md:pb-20">
+    <div class="relative h-full flex flex-col justify-end pb-10 md:pb-20">
         <div class="max-w-wrap mx-auto px-5 md:px-8 w-full">
-            <div class="max-w-4xl space-y-6">
+            <div class="max-w-4xl space-y-4 md:space-y-6">
                 @if($banner?->eyebrow)
                     <p class="eyebrow text-ouro">{{ $banner->eyebrow }}</p>
                 @endif
-                {{-- Em telas largas e baixas (ex.: monitor 1792×740) o clamp() global do h1 (só em vw)
-                     não acompanha a altura do herói, que encolhe via svh/min-h/max-h — o título fica
-                     grande demais para a caixa e invade a faixa do cabeçalho fixo. Abaixo de 760px de
-                     altura (só a partir do desktop, para não afetar o mobile), o tamanho passa a
-                     responder à altura da viewport em vez da largura. --}}
-                <h1 class="text-white md:[@media(max-height:760px)]:text-[clamp(2.25rem,6vh,3.75rem)]">{{ $banner->titulo ?? 'OPORTUNIDADES QUE TRANSFORMAM VIDAS' }}</h1>
+                {{-- O h1 global (app.css) escala só em vw — em telas largas e baixas (ex.: monitor
+                     1792×740) isso faz o título invadir a faixa do cabeçalho fixo, e no mobile o
+                     piso do clamp (2.75rem) é grande demais para a largura estreita: palavras como
+                     "OPORTUNIDADES" não cabem lado a lado com outras, o título quebra em 3-4 linhas
+                     e também empurra o conteúdo para cima da logo. Redefinimos o tamanho por
+                     breakpoint: menor e proporcional à largura no mobile, valor original a partir do
+                     md, e uma variante extra baseada em vh só no desktop com pouca altura. --}}
+                <h1 class="text-white text-[clamp(2.1rem,7.5vw,2.85rem)] md:text-[clamp(2.75rem,6.2vw,5.5rem)] md:[@media(max-height:760px)]:text-[clamp(2.25rem,6vh,3.75rem)]">{{ $banner->titulo ?? 'OPORTUNIDADES QUE TRANSFORMAM VIDAS' }}</h1>
                 @if($banner?->subtitulo)
                     <p class="text-lead text-white/85 text-lg md:text-xl max-w-xl">{{ $banner->subtitulo }}</p>
                 @endif
@@ -44,7 +46,7 @@
                 </div>
             </div>
 
-            <div class="mt-10 flex gap-6 overflow-x-auto pb-1" style="scroll-snap-type: x proximity">
+            <div class="mt-6 md:mt-10 flex gap-6 overflow-x-auto pb-1" style="scroll-snap-type: x proximity">
                 @foreach(config('instituto.pilares') as $pilar)
                     <a href="{{ route('projetos.index', ['pilar' => $pilar]) }}" class="shrink-0 flex items-center gap-2 text-white/90 hover:text-ouro transition-colors duration-150" style="scroll-snap-align: start">
                         <x-grau :n="config('instituto.pilares_grau.'.$pilar)" />
